@@ -2,6 +2,12 @@
   "$schema": "https://mintlify.com/docs.json",
   "theme": "mint",
   "name": "Oginify Docs",
+  "seo": {
+    "metatags": {
+      "og:image:alt": "",
+      "twitter:image:alt": ""
+    }
+  },
   "colors": {
     "primary": "#355B51",
     "light": "#76A99A",
