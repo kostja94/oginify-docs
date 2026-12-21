@@ -5,7 +5,13 @@ description: "Check when the daily allowance resets and where to find current pr
 
 You can try six generation operations per UTC day without signing in. The allowance resets at midnight UTC. Oginify uses the daily allowance before any prepaid credits.
 
-In the URL workflow, one run can return two AI candidates, a screenshot and a template. If either AI candidate succeeds, the run uses one operation. If both AI candidates fail, it uses none. Successfully regenerating one AI candidate uses another operation. Check the balance in the generator before trying again.
+## Check your balance before regenerating
+
+1. Open the [URL generator](https://oginify.com/og-reframe). Look for **daily free left** near the URL input. After analyzing your page, look just above **Generate 4 cards** in the confirmation panel. In a signed-out run, the counter read **6 of 6 daily free left** at both steps. When signed in, the same line also shows your remaining **prepaid** credits.
+2. After generation, read the status above the result cards. Our run showed **3 of 4 images ready**, **5 of 6 daily free left**, and **This operation: 1 free generation used.** The first line counts downloadable images. The next two show the remaining allowance and the charge for that run.
+3. Before selecting **Regenerate** on a card, read those same lines. The receipt belongs to the **previous** operation. A successful AI regeneration uses one free operation if available, otherwise one prepaid credit if available. A prepaid deduction appears as **This operation: 1 prepaid credit used.** Downloading a ready card uses none.
+
+One URL run uses one operation when either AI candidate succeeds. If both AI candidates fail, fallback templates can still be available. Look for **no deduction · failed generation released** on the receipt. If the charge status is unknown after a connection error, check your balance before retrying. [Troubleshoot generation and retries](/troubleshooting#the-image-service-failed-or-only-some-cards-are-ready)
 
 Use the [pricing page](https://oginify.com/pricing) for current plans and purchase options.
 

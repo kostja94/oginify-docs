@@ -14,9 +14,15 @@ https://oginify.com/blog/how-to-create-open-graph-image
 
 3. Press **Enter** to analyze the page. Under **What we read from the page**, check the title. For the example article, look for “How to Create an Open Graph Image.” If analysis stops before you get a title, [check whether Oginify can read the page](/troubleshooting#the-url-generator-cannot-read-my-page).
 4. Select **Generate 4 cards**. Wait for the previews to finish. The default URL workflow offers two AI designs, a page screenshot and a template. Read the headline and check the logo at a small size before choosing.
-5. Download your favorite as a PNG. Open the file and check its dimensions. A standard OG export is 1200 × 630 pixels.
+5. Download your favorite as a PNG.
 
 If the image service reports a failure or only some cards are ready, [check which cards you can download and whether to retry](/troubleshooting#the-image-service-failed-or-only-some-cards-are-ready).
+
+## Check the exported image dimensions
+
+On Windows, right-click the downloaded file in **File Explorer**, choose **Properties → Details** and look under **Image** for **Width** and **Height**. Compare those pixel values with the export preset you chose. For **OG · 1200×630**, expect 1200 pixels wide by 630 pixels high. The **Size** value in KB or MB tells you how much storage the file uses.
+
+You can also drag the saved PNG into an empty Microsoft Edge tab. The tab title shows the filename and original dimensions, such as `night-trains-text.png (1200×630)`, even when the picture scales down to fit the window.
 
 You now have an image file. To make it appear when someone shares your link, [publish it on your page](/publish).
 
@@ -33,4 +39,4 @@ These four candidates came from one run using the Oginify homepage. Compare the 
 | Bottom left · AI design | The row of cards shows what a reader can make. This is the strongest choice for a post about comparing multiple outputs, as long as the cards remain visible in the platform crop. |
 | Bottom right · template | The high-contrast headline works at thumbnail size. Check the right edge if the sharing platform crops the graphic into a square. |
 
-The four previews belong to one URL operation. Before regenerating an individual AI design, check [how generation allowance works](/usage).
+Before selecting **Regenerate** on an AI card, look above the results. **Daily free left** shows how many free operations remain. **This operation** shows what the last run used. A successful single-card retry uses one more operation. [See a worked balance example](/usage#check-your-balance-before-regenerating).
