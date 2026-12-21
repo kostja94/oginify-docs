@@ -4,8 +4,8 @@
   "name": "Oginify Docs",
   "seo": {
     "metatags": {
-      "og:image:alt": "",
-      "twitter:image:alt": ""
+      "og:image:alt": "Oginify Docs page title and summary.",
+      "twitter:image:alt": "Oginify Docs page title and summary."
     }
   },
   "colors": {
