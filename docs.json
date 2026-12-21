@@ -1,0 +1,41 @@
+{
+  "$schema": "https://mintlify.com/docs.json",
+  "theme": "mint",
+  "name": "Oginify Docs",
+  "colors": {
+    "primary": "#355B51",
+    "light": "#76A99A",
+    "dark": "#26443D"
+  },
+  "navigation": {
+    "groups": [
+      {
+        "group": "Create a share image",
+        "pages": [
+          "index",
+          "choose-input"
+        ]
+      },
+      {
+        "group": "Publish and verify",
+        "pages": [
+          "publish",
+          "troubleshooting"
+        ]
+      },
+      {
+        "group": "Reference",
+        "pages": [
+          "usage"
+        ]
+      }
+    ]
+  },
+  "navbar": {
+    "primary": {
+      "type": "button",
+      "label": "Open Oginify",
+      "href": "https://oginify.com/og-reframe"
+    }
+  }
+}
