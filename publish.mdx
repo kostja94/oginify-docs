@@ -1,16 +1,36 @@
 ---
 title: "Publish the image on your page"
-description: "Set og:image and verify the public URL used by social platforms."
+description: "Publish your share image, inspect the URL your page serves, and check the preview."
 ---
 
-1. Upload the exported image to a public HTTPS address. Open that image address in a private window and check that the image itself loads.
-2. In your CMS, open the page’s social sharing settings, choose the image and publish the page. If you manage the HTML, update the existing Open Graph image tag in the document head. Replace the example address with your own.
+## Set the share image
+
+1. Upload your chosen image to your site's media library or another public HTTPS location. Open the image address in a private window. You should see the image without signing in.
+2. Open the article in your CMS, select the file in its social sharing settings and publish the article. If you manage the HTML directly, update the existing `og:image` tag in the page head with the full image address.
 
 ```html
 <meta property="og:image" content="https://example.com/images/article-cover.png" />
 ```
 
-3. Open the [Open Graph Validator](https://oginify.com/open-graph-validator) and paste the **published article URL**. Compare the reported image URL with the file you uploaded.
-4. Share the article URL. If a platform still displays the old cover, follow the [preview troubleshooting steps](/troubleshooting).
+## Check what the published page serves
 
-Oginify provides the image. Publishing changes to the original page requires access to that site or its CMS.
+Paste the **article URL** into the [Open Graph Validator](https://oginify.com/open-graph-validator) and select **Validate**. Under **Detected tags → Open Graph**, find **ogImage** and compare it with the address of your uploaded file. Under **Image inspector**, check **Status**, **Dimensions** and **Type**.
+
+### Try it on a published article
+
+Use this public article as the validator input:
+
+```text
+https://oginify.com/blog/how-to-create-open-graph-image
+```
+
+| What to check | Result observed for this article |
+| --- | --- |
+| Page fetch | HTTP 200, article |
+| Detected tags → Open Graph → ogImage | `https://oginify.com/og/blog-how-to-create-open-graph-image.jpg` |
+| Image inspector | Loaded · 1200 × 640 · jpeg |
+| Live previews | The X and LinkedIn cards both showed the article headline. |
+
+The article and its [cover image](https://oginify.com/og/blog-how-to-create-open-graph-image.jpg) have separate addresses. Share the article address so readers land on your page. These example values can change when the article's publisher updates its cover.
+
+If **ogImage** points to an older file, update the article's social sharing setting, publish and validate again. If it points to the intended image and **Status** reads **Loaded**, check a real share on your target platform. The validator simulates previews, and platforms can retain an older card. [Troubleshoot a missing or outdated preview](/troubleshooting)

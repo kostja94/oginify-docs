@@ -13,7 +13,9 @@
         "group": "Create a share image",
         "pages": [
           "index",
-          "choose-input"
+          "choose-input",
+          "text-to-image",
+          "image-to-card"
         ]
       },
       {
