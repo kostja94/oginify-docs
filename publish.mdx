@@ -3,6 +3,17 @@ title: "Publish the image on your page"
 description: "Publish your share image, inspect the URL your page serves, and check the preview."
 ---
 
+## Publish and verify a WordPress cover
+
+We tested this on a temporary WordPress 7.2 site with Yoast SEO 29.1 active. In this setup, Yoast used the post's featured image for its Open Graph image. To follow along, use a post you can publish, save the [original cover PNG](/images/night-trains-text.png) and the [replacement cover PNG](/images/night-trains-pixel.png), and keep their different filenames.
+
+1. Open the post in the WordPress block editor. In the **Post** sidebar, choose **Set featured image**. Select **Upload files**, upload `night-trains-text.png`, and copy the **File URL** shown in its attachment details. Confirm **Set featured image**, then select **Publish** and confirm.
+2. Select **View Post** and copy the public article address. Paste it into the [Validator](https://oginify.com/open-graph-validator). Our article returned HTTP 200. **ogImage** matched the media-library URL ending in `/night-trains-text.png`. The image inspector showed **Loaded**, **1200×630**, **png**.
+3. To update that same article, return to its editor, select the current featured image and upload `night-trains-pixel.png`. Copy its **File URL**, confirm **Set featured image** and select **Save**. Keep the public article address from step 2.
+4. Validate that article address again. Our **ogImage** changed to the new media-library URL ending in `/night-trains-pixel.png`. The inspector again showed **Loaded**, **1200×630**, **png**. If someone else manages the site, send them the replacement PNG, then ask for the public article address and the file URL they selected so you can compare both.
+
+**Loaded** confirms that the inspector could fetch the file. The validator reported missing `og:image:alt` on this test site even after we filled in the media-library **Alt Text** field. Check the rendered social metadata separately when your preview needs an image description.
+
 ## Set the share image
 
 1. Upload your chosen image to your site's media library or another public HTTPS location. Open the image address in a private window. You should see the image without signing in.
@@ -18,7 +29,7 @@ Paste the **article URL** into the [Open Graph Validator](https://oginify.com/op
 
 ### Try it on a published article
 
-Use this public article as the validator input:
+To practice reading a report without editing a site, use this separate Oginify article. It serves its own JPEG cover:
 
 ```text
 https://oginify.com/blog/how-to-create-open-graph-image
@@ -29,7 +40,7 @@ https://oginify.com/blog/how-to-create-open-graph-image
 | Page fetch | HTTP 200, article |
 | Detected tags → Open Graph → ogImage | `https://oginify.com/og/blog-how-to-create-open-graph-image.jpg` |
 | Image inspector | Loaded · 1200 × 640 · jpeg |
-| Live previews | The X and LinkedIn cards both showed the article headline. |
+| Validator's simulated previews | The X and LinkedIn layouts in the report both showed the article headline. |
 
 The article and its [cover image](https://oginify.com/og/blog-how-to-create-open-graph-image.jpg) have separate addresses. Share the article address so readers land on your page. These example values can change when the article's publisher updates its cover.
 

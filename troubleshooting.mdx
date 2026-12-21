@@ -5,7 +5,15 @@ description: "Check the page, the image address and the platform cache in order.
 
 ### The URL generator cannot read my page
 
-Open the same URL in a private browser window. If it asks for a login, use a public page or the [text generator](https://oginify.com/text-to-og-image). If the extracted title is wrong, check the public page title and metadata.
+Open the same URL in a private browser window. If it asks for a login, [make a card from the draft headline](/text-to-image). If you see **The connection failed**, check your connection and submit the URL again. Analysis comes before **Generate 4 cards**. If the extracted title is wrong, check the public page title and metadata before generating.
+
+### The image service failed or only some cards are ready
+
+Read the result count, then check **This operation** underneath it. The count tells you what you can download. The receipt tells you whether this attempt used an allowance.
+
+- **Both AI designs failed.** You may still see **4 images ready · 2 used fallback templates**. Open a fallback or the screenshot, check its headline and branding, then download a ready card as a PNG. If the receipt says **no deduction · failed generation released**, this attempt used no allowance.
+- **Only some cards are ready.** For example, **3 of 4 images ready** can include an AI design and a fallback while the screenshot is unavailable. Download any ready card now. A disabled preview has no file to download. Downloading an existing card does not start another generation.
+- **You want another AI design.** Save a usable card first. Select **Regenerate** on the AI card you want to replace. This starts a separate operation. If the retry fails, check its receipt and use the previous image if it is still available. If the charge status is unknown, check your balance before retrying. [How generation allowance works](/usage)
 
 ### The downloaded image looks right, but the shared link has no picture
 
@@ -13,4 +21,8 @@ Run the [Validator](https://oginify.com/open-graph-validator) on the article URL
 
 ### One platform keeps showing the previous image
 
-First check that the Validator sees the new address. If the address still points to an overwritten file, publish the new image under a new filename and update the tag. Use the platform’s preview refresh tool where available. Platforms control their own caches.
+1. Open the [Open Graph Validator](https://oginify.com/open-graph-validator), paste **your published article URL** and select **Validate**. Under **Detected tags → Open Graph → ogImage**, open the image address. If it still serves the old cover, upload the replacement under a new filename, update the article’s sharing settings and republish. Verify the new address before checking the platform.
+2. For a stale LinkedIn preview, open [Post Inspector](https://www.linkedin.com/post-inspector/), paste the **article URL**, select **Inspect** and sign in if prompted. Look for the replacement cover and the article headline in the preview. LinkedIn says the refresh applies to new posts. A post you already shared keeps its original preview. [LinkedIn’s instructions](https://www.linkedin.com/help/linkedin/answer/a6233775)
+3. Check each affected platform separately. In a WordPress test, Bluesky fetched `night-trains-text.png` from an article. After we changed its featured image and saved, Bluesky fetched `night-trains-pixel.png` from the same article URL. For a separate example you can try now, open [the Bluesky lookup for the Oginify text-to-image tutorial](https://cardyb.bsky.app/v1/extract?url=https%3A%2F%2Fdocs.oginify.com%2Ftext-to-image). Open the address in the `image` field to view the cover.
+
+To check your own page on Bluesky, paste `https://cardyb.bsky.app/v1/extract?url=` into your browser’s address bar, append your public article URL, then press Enter. A plain address such as `https://example.com/article` works as written. If the article URL includes a query string or fragment, URL-encode the article address before appending it. The response is JSON. Open its `image` URL and compare the cover with your replacement. An already published Bluesky post may still show its previous card.
